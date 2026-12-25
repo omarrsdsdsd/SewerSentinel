@@ -1,0 +1,9 @@
+scenario,feedback,first_level60_s,first_block_alarm_s,first_overflow_s,peak_A_pct,overflow_samples
+normal,false,,,,32,0
+normal,true,,,,32,0
+rain,false,6,,21,98,40
+rain,true,6,,,86,0
+block,false,10,12,24,98,37
+block,true,10,12,,67,0
+combined,false,3,5,7,98,54
+combined,true,3,5,8,98,53

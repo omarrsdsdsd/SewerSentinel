@@ -1,0 +1,6 @@
+PASS subscribe and receive telemetry
+PASS reverse command and confirmed gate state
+PASS persistent blockage propagated
+PASS automatic reconnect and resubscribe
+PASS stale data interlock
+PASS resumed telemetry. Local fixture only, no public Internet.

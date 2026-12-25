@@ -1,0 +1,21 @@
+PASS Nominal state
+PASS Three qualifying samples including exact boundaries
+PASS Interrupted evidence resets
+PASS Flow 31 excludes blockage
+PASS Rain with high flow
+PASS Manual open expires at 15 s
+PASS Link loss cancels override, recovery does not replay
+PASS Auto acts offline
+PASS High override defeats Close at 85, clears at 65
+PASS Lost echo parks servo and clears manual command
+PASS Missing humidity does not invalidate levels
+PASS Overflow marker starts at 95
+PASS normal feedback=false
+PASS normal feedback=true
+PASS rain feedback=false
+PASS rain feedback=true
+PASS block feedback=false
+PASS block feedback=true
+PASS combined feedback=false
+PASS combined feedback=true
+20 checks passed. All times are model seconds.
