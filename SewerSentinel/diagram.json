@@ -1,0 +1,365 @@
+{
+  "version": 1,
+  "author": "SewerSentinel IoT Lab",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "wokwi-esp32-devkit-v1",
+      "id": "esp",
+      "left": 0,
+      "top": 0,
+      "attrs": {},
+      "rotate": 0
+    },
+    {
+      "type": "wokwi-hc-sr04",
+      "id": "a",
+      "left": 210,
+      "top": -160,
+      "attrs": {
+        "distance": "68"
+      },
+      "rotate": 0
+    },
+    {
+      "type": "wokwi-hc-sr04",
+      "id": "b",
+      "left": -322,
+      "top": -160,
+      "attrs": {
+        "distance": "72"
+      },
+      "rotate": 0
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "flow",
+      "left": -251,
+      "top": 3,
+      "attrs": {
+        "value": "460"
+      },
+      "rotate": 0
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "rain",
+      "left": -409,
+      "top": 3,
+      "attrs": {
+        "value": "0"
+      },
+      "rotate": 0
+    },
+    {
+      "type": "wokwi-dht22",
+      "id": "rh",
+      "left": 353,
+      "top": 97,
+      "attrs": {
+        "humidity": "54",
+        "temperature": "24"
+      },
+      "rotate": 0
+    },
+    {
+      "type": "wokwi-servo",
+      "id": "valve",
+      "left": -290,
+      "top": 212,
+      "attrs": {
+        "horn": "single"
+      },
+      "rotate": 0
+    },
+    {
+      "type": "wokwi-led",
+      "id": "alarm",
+      "left": 246,
+      "top": 15,
+      "attrs": {
+        "color": "red"
+      },
+      "rotate": 0
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "lim",
+      "left": 196,
+      "top": 101,
+      "attrs": {
+        "value": "330"
+      },
+      "rotate": 0
+    },
+    {
+      "type": "wokwi-text",
+      "id": "labelA",
+      "left": 244,
+      "top": -194,
+      "attrs": {
+        "text": "A | upstream"
+      },
+      "rotate": 0
+    },
+    {
+      "type": "wokwi-text",
+      "id": "labelB",
+      "left": -304,
+      "top": -194,
+      "attrs": {
+        "text": "B | downstream"
+      },
+      "rotate": 0
+    },
+    {
+      "type": "wokwi-text",
+      "id": "labelQ",
+      "left": -265,
+      "top": -26,
+      "attrs": {
+        "text": "Flow index"
+      },
+      "rotate": 0
+    },
+    {
+      "type": "wokwi-text",
+      "id": "labelR",
+      "left": -426,
+      "top": -26,
+      "attrs": {
+        "text": "Rain index"
+      },
+      "rotate": 0
+    },
+    {
+      "type": "wokwi-text",
+      "id": "labelS",
+      "left": -287,
+      "top": 351,
+      "attrs": {
+        "text": "Bypass model"
+      },
+      "rotate": 0
+    },
+    {
+      "type": "wokwi-text",
+      "id": "labelL",
+      "left": 240,
+      "top": -15,
+      "attrs": {
+        "text": "Alarm"
+      },
+      "rotate": 0
+    },
+    {
+      "type": "wokwi-text",
+      "id": "labelH",
+      "left": 344,
+      "top": 65,
+      "attrs": {
+        "text": "Humidity"
+      },
+      "rotate": 0
+    }
+  ],
+  "connections": [
+    [
+      "esp:TX0",
+      "$serialMonitor:RX",
+      "",
+      []
+    ],
+    [
+      "esp:RX0",
+      "$serialMonitor:TX",
+      "",
+      []
+    ],
+    [
+      "a:TRIG",
+      "esp:D18",
+      "green",
+      [
+        "v24"
+      ]
+    ],
+    [
+      "a:ECHO",
+      "esp:D19",
+      "blue",
+      [
+        "v14.4"
+      ]
+    ],
+    [
+      "a:VCC",
+      "esp:VIN",
+      "red",
+      [
+        "v4.8"
+      ]
+    ],
+    [
+      "a:GND",
+      "esp:GND.1",
+      "black",
+      [
+        "v33.6"
+      ]
+    ],
+    [
+      "b:TRIG",
+      "esp:D26",
+      "green",
+      [
+        "v24"
+      ]
+    ],
+    [
+      "b:ECHO",
+      "esp:D27",
+      "blue",
+      [
+        "v14.4"
+      ]
+    ],
+    [
+      "b:VCC",
+      "esp:VIN",
+      "red",
+      [
+        "v4.8"
+      ]
+    ],
+    [
+      "b:GND",
+      "esp:GND.2",
+      "black",
+      [
+        "v33.6"
+      ]
+    ],
+    [
+      "flow:VCC",
+      "esp:3V3",
+      "red",
+      [
+        "v19.2"
+      ]
+    ],
+    [
+      "flow:GND",
+      "esp:GND.2",
+      "black",
+      [
+        "v9.6"
+      ]
+    ],
+    [
+      "flow:SIG",
+      "esp:D34",
+      "purple",
+      [
+        "v28.8"
+      ]
+    ],
+    [
+      "rain:VCC",
+      "esp:3V3",
+      "red",
+      [
+        "v19.2"
+      ]
+    ],
+    [
+      "rain:GND",
+      "esp:GND.2",
+      "black",
+      [
+        "v9.6"
+      ]
+    ],
+    [
+      "rain:SIG",
+      "esp:D35",
+      "purple",
+      [
+        "v28.8"
+      ]
+    ],
+    [
+      "rh:VCC",
+      "esp:3V3",
+      "red",
+      [
+        "v19.2"
+      ]
+    ],
+    [
+      "rh:GND",
+      "esp:GND.1",
+      "black",
+      [
+        "v9.6"
+      ]
+    ],
+    [
+      "rh:SDA",
+      "esp:D4",
+      "purple",
+      [
+        "v28.8"
+      ]
+    ],
+    [
+      "valve:PWM",
+      "esp:D25",
+      "orange",
+      [
+        "h19.2"
+      ]
+    ],
+    [
+      "valve:V+",
+      "esp:VIN",
+      "red",
+      [
+        "h38.4"
+      ]
+    ],
+    [
+      "valve:GND",
+      "esp:GND.2",
+      "black",
+      [
+        "h28.8"
+      ]
+    ],
+    [
+      "esp:D23",
+      "lim:1",
+      "green",
+      [
+        "h48"
+      ]
+    ],
+    [
+      "lim:2",
+      "alarm:A",
+      "green",
+      [
+        "v0"
+      ]
+    ],
+    [
+      "alarm:C",
+      "esp:GND.1",
+      "black",
+      [
+        "v19.2"
+      ]
+    ]
+  ],
+  "dependencies": {}
+}
