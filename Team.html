@@ -1,0 +1,14 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>SewerSentinel • Team record</title>
+<style>@page{size:A4;margin:15mm}body{max-width:880px;margin:20px auto;font:15px/1.45 "Segoe UI",Arial;color:#143649}h1{font-size:28px;border-top:5px solid #137274;padding-top:14px}h2{font-size:19px;color:#096b70;margin:24px 0 6px}table{width:100%;border-collapse:collapse;table-layout:fixed}td,th{padding:6px 9px;text-align:left;border:1px solid #bdd1d9;font-size:14px;overflow-wrap:anywhere}td{height:39px}th{background:#e5f1f2}button{padding:9px}p{margin:6px 0 15px}small{display:block;margin:16px 0}nav{background:#e6f3f2;padding:12px}@media print{nav{display:none}body{margin:0}}</style>
+<nav dir="rtl">اضغط على الخلايا الفارغة واكتب المساهمات الحقيقية فقط. احفظ نسخة PDF قبل إغلاق الصفحة. <button onclick="print()">طباعة أو حفظ PDF</button></nav>
+<h1>SewerSentinel &nbsp; / &nbsp; Team and supervision record</h1>
+<p>Internet of Things · 902453 · Dr. Mutaz Khazaaleh · First semester 2026/2027</p>
+<h2>Individual contributions</h2>
+<table><thead><tr><th>Student and ID</th><th>Planned task</th><th>Completed work</th><th>Evidence or file</th></tr></thead><tbody contenteditable="true" data-rows="4"></tbody></table>
+<h2>Review and response to feedback</h2>
+<table><thead><tr><th>Date and stage</th><th>Work shown</th><th>Feedback received</th><th>Change and owner</th></tr></thead><tbody contenteditable="true" data-rows="3"></tbody></table>
+<h2>Live simulation evidence</h2>
+<p>Record the actual device or simulator, result and evidence for each connected test.</p>
+<table><thead><tr><th>Test</th><th>Date and source</th><th>Observed result</th><th>Screenshot or CSV</th></tr></thead><tbody contenteditable="true" data-rows="3" data-items="Internet telemetry|Remote command|Link loss and return"></tbody></table>
+<small>Record only work performed. The technical report identifies AI assistance and the scope of automated tests. Each member should be able to explain the full system.</small>
+<script>document.querySelectorAll("tbody").forEach(t=>{for(let i=0;i<+t.dataset.rows;i++){const row=t.insertRow();for(let j=0;j<4;j++)row.insertCell().textContent=j===0&&t.dataset.items?t.dataset.items.split("|")[i]:""}})</script></html>

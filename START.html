@@ -1,0 +1,599 @@
+<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>دليل SewerSentinel</title><style>
+*{box-sizing:border-box}body{margin:0;background:#edf4f6;color:#143447;font:17px/1.85 "Segoe UI",Tahoma,Arial}main{max-width:990px;margin:24px auto;padding:0 16px}header,section{background:white;border:1px solid #d7e4e8;border-radius:16px;padding:20px 30px;margin:16px 0}header{background:#0a324a;color:white}header p{color:#d9f3f0}h1,h2,h3,p{margin:6px 0 10px}h1{line-height:1.25;font-size:36px}h2{color:#096971;font-size:23px}h3{font-size:19px}a{color:#00676d}header a,button,.btn{display:inline-block;background:#0a7072;color:white;border:none;font:bold 15px "Segoe UI";cursor:pointer;padding:10px 16px;border-radius:8px;text-decoration:none;margin:4px}header a{background:#bdeee6;color:#0e3a4a}header a:first-child{background:white}li{margin:7px 0}bdi,code{direction:ltr;unicode-bidi:isolate;font-weight:600}code{font-size:15px}small{color:#506f7c}summary{font-weight:bold;cursor:pointer}details{border-top:1px solid #d4e2e5;padding:9px 0}textarea{display:block;width:100%;height:200px;font:14px/1.45 Consolas,monospace;padding:14px;background:#eff5f7;border:1px solid #b3cccf}table{width:100%;border-collapse:collapse;font-size:.94em}td,th{border-bottom:1px solid #d4e3e9;text-align:right;padding:8px;vertical-align:top}th{background:#e9f5f3}td:first-child{font-weight:bold;min-width:90px}aside{background:#def2ed;border-right:5px solid #14746f;padding:12px 16px;margin:12px 0}ul,ol{padding-right:23px}img{width:100%}footer{font-size:14px;color:#56717c;text-align:center}.demo{display:block;max-width:100%;margin:auto}.num{font-variant-numeric:tabular-nums} @media(max-width:600px){section,header{padding:16px}body{font-size:16px}main{padding:0 9px}td,th{padding:4px}h1{font-size:28px}}@media print{header,section{border:0;color:#123;background:white;padding:0}header p{color:inherit}header a,button,.btn,details,footer{display:none}section{break-before:page}section:first-of-type{break-before:auto}body{background:white;font-size:14px}main{margin:0}tr{break-inside:avoid}}</style><main><header>
+<div>إنترنت الأشياء &nbsp; / &nbsp; 902453 &nbsp; · &nbsp; دليل التشغيل والمناقشة</div><h1>SewerSentinel</h1>
+<p>كيف نعرف إذا ارتفاع المي سببه المطر أو انسداد بالخط؟ بنقارن قراءتين قبل العائق وبعده، وبنشوف إذا التدفق ما زال عاليًا أو انخفض.</p>
+<div><a href="Dashboard.html" target="_blank">افتح المحاكاة</a><a href="Demo.mp4" target="_blank">شاهد الفيديو</a><a href="Report.pdf" target="_blank">التقرير</a><a href="#online">تجربة الإنترنت</a><a href="#wokwi">تشغيل Wokwi</a><a href="#talk">المناقشة</a></div></header>
+<section><h2>١. أول تجربة بدقيقة واحدة</h2>
+<p>فكّ ضغط المجلد كامل وافتح هذا الملف في Chrome أو Edge. افتح المحاكاة وخلي الاختيار على <bdi>Local simulation</bdi>. ما بتحتاج تثبّت أي برنامج أو تشتري أي قطعة.</p>
+<ol><li>اضغط <bdi>Reset</bdi> ثم <bdi>Heavy rain</bdi>. بعد حوالي 10 ثوانٍ بتشوف <bdi>RAIN</bdi>. المنسوب عالي، والتدفق عالي معه. إذا كملت، ممكن تفتح البوابة بسبب ارتفاع المنسوب حتى بدون انسداد.</li>
+<li>اضغط <bdi>Reset</bdi> ثم <bdi>Blockage</bdi>. راقب ارتفاع A وانخفاض B. بعد 3 قراءات متتالية تحقق الشروط بتظهر <bdi>BLOCKAGE</bdi> وبتفتح البوابة تلقائيًا. احسب 12 ثانية من اختيار الانسداد.</li>
+<li>جرّب <bdi>Simulate link loss</bdi>. بتتعطّل أزرار التحكم، لكن القراءات والقرار المحلي بستمرّوا. اضغط <bdi>Restore link</bdi> ثم <bdi>Reset</bdi> وجرّب <bdi>Open</bdi> ثم <bdi>Auto</bdi>.</li>
+<li>للتجربة الأقوى اضغط <bdi>Reset</bdi> ثم <bdi>Rain + block</bdi>. حتى مع فتح البوابة، الحمل أعلى من قدرتها. بعد حوالي 8 ثوانٍ بظهر <bdi>OVERFLOW</bdi>. جرّب <bdi>Echo fault</bdi> لتمثيل فقدان قراءة حساس.</li></ol>
+<aside>الوضع المحلي بيحاكي انقطاع الشبكة. لإثبات تبادل البيانات عبر الإنترنت استخدم الخطوة التالية. ولعرض كود الأردوينو مع الشبكة استخدم الخطوة الثالثة.</aside>
+<p><bdi>Custom</bdi> بعطيك تحكم يدوي بالقراءات. جرّب A = 60 و B = 40 والتدفق = 30. بعد تأكيد الانسداد ارفع التدفق إلى 31 وشوف الفرق. اضغط <bdi>Export CSV</bdi> قبل إعادة الضبط لحفظ سجل التجربة.</p></section>
+<section id="online"><h2>٢. تجربة الإنترنت من نافذتين بدون قطع</h2>
+<p>هاي أسرع طريقة تفحص فيها الاتصال قبل ما تفتح Wokwi. شغّل النافذتين جنب بعض وخليهما ظاهرتين.</p>
+<a class="btn" href="Dashboard.html?mode=node" target="_blank">افتح الجهاز الافتراضي</a>
+<a class="btn" href="Dashboard.html?mode=remote" target="_blank">افتح شاشة المراقبة</a>
+<ol><li>تأكّد أن الأولى على <bdi>MQTT · Virtual device</bdi> والثانية على <bdi>MQTT · Live dashboard</bdi>. خلي اسم القناة نفسه في النافذتين، واضغط <bdi>Connect</bdi> في كل واحدة.</li>
+<li>انتظر <bdi>Live MQTT</bdi> على شاشة المراقبة وتأكد إن أرقامها بتتغيّر مع الجهاز. اضغط <bdi>Open</bdi> من شاشة المراقبة وتأكد من تغيّر حالة البوابة على الجهاز، وبعدين ارجع <bdi>Auto</bdi>.</li>
+<li>اختَر <bdi>Blockage</bdi> من الجهاز وراقب الشاشة الثانية. افصل الجهاز بكبسة <bdi>Disconnect</bdi> وانتظر 8 ثوانٍ. القراءة بتصير قديمة وبتتعطل الأوامر. ارجع اضغط <bdi>Connect</bdi> وتأكد من عودة القراءات.</li></ol>
+<p>الوسيط <bdi>test.mosquitto.org</bdi> عام ومخصّص للتجارب. لا تدخل معلومات خاصة. إذا بقي <bdi>Retrying</bdi> جرّب شبكة أخرى تسمح بالمنفذ <bdi>8081</bdi>. إذا ظهر <bdi>Subscribed</bdi> بدون قيم، افحص القناة ووجود جهاز واحد ينشر عليها.</p>
+<aside>خذ لقطة من النافذتين وهي شغالة واحفظ ملف CSV. لو بدك تفتح Wokwi، افصل نافذة الجهاز الافتراضي أولًا، وخلي شاشة المراقبة مفتوحة. ما تشغّل مصدرين على نفس القناة.</aside></section>
+<section id="wokwi"><h2>٣. تشغيل كود ESP32 في Wokwi</h2>
+<p><a href="https://wokwi.com/projects/new/esp32" target="_blank" rel="noopener">افتح مشروع ESP32 جديد على Wokwi</a>. انسخ الملفات التالية واحدًا واحدًا. اضغط على اسم الملف لإظهار زر النسخ. المحتوى نفسه موجود داخل مجلد <bdi>SewerSentinel</bdi>.</p>
+<details><summary dir="ltr">sketch.ino</summary><button onclick="copyFile(this)">انسخ الملف</button><textarea dir="ltr" readonly>/*
+  SewerSentinel | ESP32 Arduino | dry educational model only
+  Wokwi: paste into sketch.ino. See diagram.json and libraries.txt.
+  Bench: configure Wi-Fi privately. Never publish passwords.
+  The public test broker provides no access control. Use a free, unloaded
+  servo as a visual prop only. Never attach real drainage equipment.
+*/
+#include &lt;WiFi.h&gt;
+#include &lt;PubSubClient.h&gt;
+#include &lt;ESP32Servo.h&gt;
+#include &lt;DHTesp.h&gt;
+#include &lt;esp_system.h&gt;
+#include &lt;freertos/FreeRTOS.h&gt;
+#include &lt;freertos/queue.h&gt;
+#include &lt;freertos/event_groups.h&gt;
+
+const char* SSID = &quot;Wokwi-GUEST&quot;;
+const char* PASSWORD = &quot;&quot;;
+#define TOPIC &quot;iot902453/ss-7f36b084dc89&quot;
+const char* CMD = TOPIC &quot;/cmd&quot;;
+const char* STATE = TOPIC &quot;/state&quot;;
+const int TRIG_A=18, ECHO_A=19, TRIG_B=26, ECHO_B=27;
+const int FLOW=34, RAIN=35, RH_PIN=4, SERVO_PIN=25, ALARM_PIN=23;
+const int PACKET_BYTES=256;
+WiFiClient transport;
+PubSubClient broker(transport);
+DHTesp dht;
+Servo bypass;
+QueueHandle_t reports, commands;
+EventGroupHandle_t links;
+const EventBits_t ONLINE=1, CUT=2;
+int hits=0, humidity=-1;
+bool highLevel=false;
+char mode=&#x27;A&#x27;;
+uint32_t commandStart=0, lastSample=0, lastHumidity=0;
+bool firstSample=true;
+const char* booleanText(bool flag){ return flag?&quot;true&quot;:&quot;false&quot;; }
+
+// MQTT callback runs on the network task. Only the latest valid order matters.
+void onCommand(char* topic, byte* body, unsigned int length){
+  if(strcmp(topic,CMD)!=0)return;
+  char m=0;
+  if(length==4 &amp;&amp; memcmp(body,&quot;AUTO&quot;,4)==0)m=&#x27;A&#x27;;
+  if(length==4 &amp;&amp; memcmp(body,&quot;OPEN&quot;,4)==0)m=&#x27;O&#x27;;
+  if(length==5 &amp;&amp; memcmp(body,&quot;CLOSE&quot;,5)==0)m=&#x27;C&#x27;;
+  if(m)xQueueOverwrite(commands,&amp;m);
+}
+void offline(){
+  xEventGroupClearBits(links,ONLINE);
+  xQueueReset(commands);
+  if(broker.connected())broker.disconnect();
+  transport.stop();
+}
+// Keep DNS, TCP and broker retries off the one-second control loop.
+void networkTask(void*){
+  char id[24], packet[PACKET_BYTES];
+  snprintf(id,sizeof(id),&quot;sewer-%08lx&quot;,(unsigned long)esp_random());
+  WiFi.mode(WIFI_STA);
+  WiFi.setAutoReconnect(true);
+  broker.setServer(&quot;test.mosquitto.org&quot;,1883);
+  broker.setCallback(onCommand);
+  broker.setSocketTimeout(3);
+  broker.setKeepAlive(12);
+  broker.setBufferSize(512);
+  bool start=true;
+  uint32_t wifiTry=0, mqttTry=0;
+  for(;;){
+    uint32_t now=millis();
+    if(xEventGroupGetBits(links)&amp;CUT){
+      offline();WiFi.disconnect();start=true;
+      while(xEventGroupGetBits(links)&amp;CUT)vTaskDelay(pdMS_TO_TICKS(100));
+    }else if(WiFi.status()!=WL_CONNECTED){
+      if(xEventGroupGetBits(links)&amp;ONLINE)offline();
+      if(start||now-wifiTry&gt;=10000){
+        WiFi.begin(SSID,PASSWORD);start=false;wifiTry=now;
+      }
+    }else if(!broker.connected()){
+      if(xEventGroupGetBits(links)&amp;ONLINE)offline();
+      if(!mqttTry||now-mqttTry&gt;=4000){
+        mqttTry=now;
+        if(broker.connect(id)){
+          if(broker.subscribe(CMD,0))xEventGroupSetBits(links,ONLINE);
+          else offline();
+        }
+      }
+    }else if(!broker.loop())offline();
+    else if(xQueueReceive(reports,packet,0)==pdPASS){
+      if(!broker.publish(STATE,packet,false))offline();
+    }
+    vTaskDelay(pdMS_TO_TICKS(20));
+  }
+}
+
+// 100 cm reference from probe to floor. Timeout or out-of-range = invalid.
+// Use a separate voltage divider on EACH physical Echo line.
+int readLevel(int trigger,int echo){
+  digitalWrite(trigger,LOW);delayMicroseconds(3);
+  digitalWrite(trigger,HIGH);delayMicroseconds(10);digitalWrite(trigger,LOW);
+  unsigned long us=pulseIn(echo,HIGH,26000);
+  int cm=(us+29)/58;
+  return (us==0||cm&lt;2||cm&gt;100)?-1:100-cm;
+}
+int readIndex(int pin){
+  long sum=0;
+  for(int i=0;i&lt;8;i++)sum+=analogRead(pin);
+  return (sum*100+16380)/32760; // average 8 x 12-bit ADC samples, round
+}
+void sample(uint32_t now){
+  int u=readLevel(TRIG_A,ECHO_A);
+  delay(65); // separate the two acoustic bursts
+  int d=readLevel(TRIG_B,ECHO_B);
+  int q=readIndex(FLOW),r=readIndex(RAIN);
+  if(firstSample||now-lastHumidity&gt;=2500){
+    lastHumidity=now;
+    float rh=dht.getHumidity();
+    humidity=(!isnan(rh)&amp;&amp;rh&gt;=0&amp;&amp;rh&lt;=100)?(int)roundf(rh):-1;
+  }
+  EventBits_t bits=xEventGroupGetBits(links);
+  bool online=(bits&amp;ONLINE)&amp;&amp;!(bits&amp;CUT);
+  bool fault=u&lt;0||d&lt;0;
+  char requested;
+  if(xQueueReceive(commands,&amp;requested,0)==pdPASS){
+    mode=requested;commandStart=now;
+  }
+  if(!online||fault||now-commandStart&gt;=15000)mode=&#x27;A&#x27;;
+  bool candidate=!fault &amp;&amp; u&gt;=60 &amp;&amp; u-d&gt;=20 &amp;&amp; q&lt;=30;
+  if(!candidate)hits=0;else if(hits&lt;3)hits++;
+  if(!fault){
+    if(u&gt;=85)highLevel=true;
+    if(u&lt;=65)highLevel=false;
+  }
+  bool block=hits==3;
+  const char* status=fault?&quot;FAULT&quot;:block?&quot;BLOCKAGE&quot;:candidate?&quot;CHECK&quot;:
+    (r&gt;=40&amp;&amp;q&gt;30&amp;&amp;u&gt;=45)?&quot;RAIN&quot;:u&gt;=60?&quot;WATCH&quot;:&quot;NORMAL&quot;;
+  bool gate=!fault&amp;&amp;(highLevel||mode==&#x27;O&#x27;||(mode==&#x27;A&#x27;&amp;&amp;block));
+  bool alarm=fault||highLevel||block;
+  bypass.write(gate?90:0); digitalWrite(ALARM_PIN,alarm?HIGH:LOW);
+  char packet[PACKET_BYTES]={};
+  snprintf(packet,sizeof(packet),
+    &quot;{\&quot;u\&quot;:%d,\&quot;d\&quot;:%d,\&quot;q\&quot;:%d,\&quot;r\&quot;:%d,\&quot;h\&quot;:%d,\&quot;status\&quot;:\&quot;%s\&quot;,\&quot;hits\&quot;:%d,&quot;
+    &quot;\&quot;mode\&quot;:\&quot;%s\&quot;,\&quot;high\&quot;:%s,\&quot;gate\&quot;:%s,\&quot;led\&quot;:%s,\&quot;overflow\&quot;:%s}&quot;,
+    u,d,q,r,humidity,status,hits,mode==&#x27;A&#x27;?&quot;AUTO&quot;:mode==&#x27;O&#x27;?&quot;OPEN&quot;:&quot;CLOSE&quot;,
+    booleanText(highLevel&amp;&amp;!fault),booleanText(gate),booleanText(alarm),booleanText(!fault&amp;&amp;u&gt;=95));
+  Serial.printf(&quot;%s %s\n&quot;,online?&quot;MQTT&quot;:&quot;EDGE&quot;,packet);
+  xQueueOverwrite(reports,packet); // latest state only, no stale backlog
+}
+void setup(){
+  Serial.begin(115200);
+  pinMode(TRIG_A,OUTPUT);pinMode(TRIG_B,OUTPUT);
+  pinMode(ECHO_A,INPUT);pinMode(ECHO_B,INPUT);pinMode(ALARM_PIN,OUTPUT);
+  analogReadResolution(12);
+  dht.setup(RH_PIN,DHTesp::DHT22);
+  bypass.setPeriodHertz(50);bypass.attach(SERVO_PIN,500,2400);bypass.write(0);
+  reports=xQueueCreate(1,PACKET_BYTES);commands=xQueueCreate(1,sizeof(char));
+  links=xEventGroupCreate();
+  if(!reports||!commands||!links){Serial.println(&quot;Allocation error&quot;);while(true)delay(1000);}
+  xTaskCreate(networkTask,&quot;mqtt&quot;,8192,nullptr,1,nullptr);
+  Serial.println(&quot;Serial x: cut Wi-Fi | c: reconnect&quot;);
+}
+void loop(){
+  while(Serial.available()){
+    int ch=Serial.read();
+    if(ch==&#x27;x&#x27;){xEventGroupSetBits(links,CUT);mode=&#x27;A&#x27;;}
+    if(ch==&#x27;c&#x27;)xEventGroupClearBits(links,CUT);
+  }
+  uint32_t now=millis();
+  if(firstSample||now-lastSample&gt;=1000){
+    lastSample=now;sample(now);firstSample=false;
+  }
+  delay(5);
+}
+</textarea></details><details><summary dir="ltr">diagram.json</summary><button onclick="copyFile(this)">انسخ الملف</button><textarea dir="ltr" readonly>{
+  &quot;version&quot;: 1,
+  &quot;author&quot;: &quot;SewerSentinel IoT Lab&quot;,
+  &quot;editor&quot;: &quot;wokwi&quot;,
+  &quot;parts&quot;: [
+    {
+      &quot;type&quot;: &quot;wokwi-esp32-devkit-v1&quot;,
+      &quot;id&quot;: &quot;esp&quot;,
+      &quot;left&quot;: 0,
+      &quot;top&quot;: 0,
+      &quot;attrs&quot;: {},
+      &quot;rotate&quot;: 0
+    },
+    {
+      &quot;type&quot;: &quot;wokwi-hc-sr04&quot;,
+      &quot;id&quot;: &quot;a&quot;,
+      &quot;left&quot;: 210,
+      &quot;top&quot;: -160,
+      &quot;attrs&quot;: {
+        &quot;distance&quot;: &quot;68&quot;
+      },
+      &quot;rotate&quot;: 0
+    },
+    {
+      &quot;type&quot;: &quot;wokwi-hc-sr04&quot;,
+      &quot;id&quot;: &quot;b&quot;,
+      &quot;left&quot;: -322,
+      &quot;top&quot;: -160,
+      &quot;attrs&quot;: {
+        &quot;distance&quot;: &quot;72&quot;
+      },
+      &quot;rotate&quot;: 0
+    },
+    {
+      &quot;type&quot;: &quot;wokwi-potentiometer&quot;,
+      &quot;id&quot;: &quot;flow&quot;,
+      &quot;left&quot;: -251,
+      &quot;top&quot;: 3,
+      &quot;attrs&quot;: {
+        &quot;value&quot;: &quot;460&quot;
+      },
+      &quot;rotate&quot;: 0
+    },
+    {
+      &quot;type&quot;: &quot;wokwi-potentiometer&quot;,
+      &quot;id&quot;: &quot;rain&quot;,
+      &quot;left&quot;: -409,
+      &quot;top&quot;: 3,
+      &quot;attrs&quot;: {
+        &quot;value&quot;: &quot;0&quot;
+      },
+      &quot;rotate&quot;: 0
+    },
+    {
+      &quot;type&quot;: &quot;wokwi-dht22&quot;,
+      &quot;id&quot;: &quot;rh&quot;,
+      &quot;left&quot;: 353,
+      &quot;top&quot;: 97,
+      &quot;attrs&quot;: {
+        &quot;humidity&quot;: &quot;54&quot;,
+        &quot;temperature&quot;: &quot;24&quot;
+      },
+      &quot;rotate&quot;: 0
+    },
+    {
+      &quot;type&quot;: &quot;wokwi-servo&quot;,
+      &quot;id&quot;: &quot;valve&quot;,
+      &quot;left&quot;: -290,
+      &quot;top&quot;: 212,
+      &quot;attrs&quot;: {
+        &quot;horn&quot;: &quot;single&quot;
+      },
+      &quot;rotate&quot;: 0
+    },
+    {
+      &quot;type&quot;: &quot;wokwi-led&quot;,
+      &quot;id&quot;: &quot;alarm&quot;,
+      &quot;left&quot;: 246,
+      &quot;top&quot;: 15,
+      &quot;attrs&quot;: {
+        &quot;color&quot;: &quot;red&quot;
+      },
+      &quot;rotate&quot;: 0
+    },
+    {
+      &quot;type&quot;: &quot;wokwi-resistor&quot;,
+      &quot;id&quot;: &quot;lim&quot;,
+      &quot;left&quot;: 196,
+      &quot;top&quot;: 101,
+      &quot;attrs&quot;: {
+        &quot;value&quot;: &quot;330&quot;
+      },
+      &quot;rotate&quot;: 0
+    },
+    {
+      &quot;type&quot;: &quot;wokwi-text&quot;,
+      &quot;id&quot;: &quot;labelA&quot;,
+      &quot;left&quot;: 244,
+      &quot;top&quot;: -194,
+      &quot;attrs&quot;: {
+        &quot;text&quot;: &quot;A | upstream&quot;
+      },
+      &quot;rotate&quot;: 0
+    },
+    {
+      &quot;type&quot;: &quot;wokwi-text&quot;,
+      &quot;id&quot;: &quot;labelB&quot;,
+      &quot;left&quot;: -304,
+      &quot;top&quot;: -194,
+      &quot;attrs&quot;: {
+        &quot;text&quot;: &quot;B | downstream&quot;
+      },
+      &quot;rotate&quot;: 0
+    },
+    {
+      &quot;type&quot;: &quot;wokwi-text&quot;,
+      &quot;id&quot;: &quot;labelQ&quot;,
+      &quot;left&quot;: -265,
+      &quot;top&quot;: -26,
+      &quot;attrs&quot;: {
+        &quot;text&quot;: &quot;Flow index&quot;
+      },
+      &quot;rotate&quot;: 0
+    },
+    {
+      &quot;type&quot;: &quot;wokwi-text&quot;,
+      &quot;id&quot;: &quot;labelR&quot;,
+      &quot;left&quot;: -426,
+      &quot;top&quot;: -26,
+      &quot;attrs&quot;: {
+        &quot;text&quot;: &quot;Rain index&quot;
+      },
+      &quot;rotate&quot;: 0
+    },
+    {
+      &quot;type&quot;: &quot;wokwi-text&quot;,
+      &quot;id&quot;: &quot;labelS&quot;,
+      &quot;left&quot;: -287,
+      &quot;top&quot;: 351,
+      &quot;attrs&quot;: {
+        &quot;text&quot;: &quot;Bypass model&quot;
+      },
+      &quot;rotate&quot;: 0
+    },
+    {
+      &quot;type&quot;: &quot;wokwi-text&quot;,
+      &quot;id&quot;: &quot;labelL&quot;,
+      &quot;left&quot;: 240,
+      &quot;top&quot;: -15,
+      &quot;attrs&quot;: {
+        &quot;text&quot;: &quot;Alarm&quot;
+      },
+      &quot;rotate&quot;: 0
+    },
+    {
+      &quot;type&quot;: &quot;wokwi-text&quot;,
+      &quot;id&quot;: &quot;labelH&quot;,
+      &quot;left&quot;: 344,
+      &quot;top&quot;: 65,
+      &quot;attrs&quot;: {
+        &quot;text&quot;: &quot;Humidity&quot;
+      },
+      &quot;rotate&quot;: 0
+    }
+  ],
+  &quot;connections&quot;: [
+    [
+      &quot;esp:TX0&quot;,
+      &quot;$serialMonitor:RX&quot;,
+      &quot;&quot;,
+      []
+    ],
+    [
+      &quot;esp:RX0&quot;,
+      &quot;$serialMonitor:TX&quot;,
+      &quot;&quot;,
+      []
+    ],
+    [
+      &quot;a:TRIG&quot;,
+      &quot;esp:D18&quot;,
+      &quot;green&quot;,
+      [
+        &quot;v24&quot;
+      ]
+    ],
+    [
+      &quot;a:ECHO&quot;,
+      &quot;esp:D19&quot;,
+      &quot;blue&quot;,
+      [
+        &quot;v14.4&quot;
+      ]
+    ],
+    [
+      &quot;a:VCC&quot;,
+      &quot;esp:VIN&quot;,
+      &quot;red&quot;,
+      [
+        &quot;v4.8&quot;
+      ]
+    ],
+    [
+      &quot;a:GND&quot;,
+      &quot;esp:GND.1&quot;,
+      &quot;black&quot;,
+      [
+        &quot;v33.6&quot;
+      ]
+    ],
+    [
+      &quot;b:TRIG&quot;,
+      &quot;esp:D26&quot;,
+      &quot;green&quot;,
+      [
+        &quot;v24&quot;
+      ]
+    ],
+    [
+      &quot;b:ECHO&quot;,
+      &quot;esp:D27&quot;,
+      &quot;blue&quot;,
+      [
+        &quot;v14.4&quot;
+      ]
+    ],
+    [
+      &quot;b:VCC&quot;,
+      &quot;esp:VIN&quot;,
+      &quot;red&quot;,
+      [
+        &quot;v4.8&quot;
+      ]
+    ],
+    [
+      &quot;b:GND&quot;,
+      &quot;esp:GND.2&quot;,
+      &quot;black&quot;,
+      [
+        &quot;v33.6&quot;
+      ]
+    ],
+    [
+      &quot;flow:VCC&quot;,
+      &quot;esp:3V3&quot;,
+      &quot;red&quot;,
+      [
+        &quot;v19.2&quot;
+      ]
+    ],
+    [
+      &quot;flow:GND&quot;,
+      &quot;esp:GND.2&quot;,
+      &quot;black&quot;,
+      [
+        &quot;v9.6&quot;
+      ]
+    ],
+    [
+      &quot;flow:SIG&quot;,
+      &quot;esp:D34&quot;,
+      &quot;purple&quot;,
+      [
+        &quot;v28.8&quot;
+      ]
+    ],
+    [
+      &quot;rain:VCC&quot;,
+      &quot;esp:3V3&quot;,
+      &quot;red&quot;,
+      [
+        &quot;v19.2&quot;
+      ]
+    ],
+    [
+      &quot;rain:GND&quot;,
+      &quot;esp:GND.2&quot;,
+      &quot;black&quot;,
+      [
+        &quot;v9.6&quot;
+      ]
+    ],
+    [
+      &quot;rain:SIG&quot;,
+      &quot;esp:D35&quot;,
+      &quot;purple&quot;,
+      [
+        &quot;v28.8&quot;
+      ]
+    ],
+    [
+      &quot;rh:VCC&quot;,
+      &quot;esp:3V3&quot;,
+      &quot;red&quot;,
+      [
+        &quot;v19.2&quot;
+      ]
+    ],
+    [
+      &quot;rh:GND&quot;,
+      &quot;esp:GND.1&quot;,
+      &quot;black&quot;,
+      [
+        &quot;v9.6&quot;
+      ]
+    ],
+    [
+      &quot;rh:SDA&quot;,
+      &quot;esp:D4&quot;,
+      &quot;purple&quot;,
+      [
+        &quot;v28.8&quot;
+      ]
+    ],
+    [
+      &quot;valve:PWM&quot;,
+      &quot;esp:D25&quot;,
+      &quot;orange&quot;,
+      [
+        &quot;h19.2&quot;
+      ]
+    ],
+    [
+      &quot;valve:V+&quot;,
+      &quot;esp:VIN&quot;,
+      &quot;red&quot;,
+      [
+        &quot;h38.4&quot;
+      ]
+    ],
+    [
+      &quot;valve:GND&quot;,
+      &quot;esp:GND.2&quot;,
+      &quot;black&quot;,
+      [
+        &quot;h28.8&quot;
+      ]
+    ],
+    [
+      &quot;esp:D23&quot;,
+      &quot;lim:1&quot;,
+      &quot;green&quot;,
+      [
+        &quot;h48&quot;
+      ]
+    ],
+    [
+      &quot;lim:2&quot;,
+      &quot;alarm:A&quot;,
+      &quot;green&quot;,
+      [
+        &quot;v0&quot;
+      ]
+    ],
+    [
+      &quot;alarm:C&quot;,
+      &quot;esp:GND.1&quot;,
+      &quot;black&quot;,
+      [
+        &quot;v19.2&quot;
+      ]
+    ]
+  ],
+  &quot;dependencies&quot;: {}
+}
+</textarea></details><details><summary dir="ltr">libraries.txt</summary><button onclick="copyFile(this)">انسخ الملف</button><textarea dir="ltr" readonly>PubSubClient
+ESP32Servo
+DHT sensor library for ESPx
+</textarea></details><ol><li>استبدل محتوى <bdi>sketch.ino</bdi> بالكود الأول ومحتوى <bdi>diagram.json</bdi> بالثاني. في <bdi>Library Manager</bdi> أضف المكتبات الثلاث المذكورة بالملف الأخير أو الصق محتواه في <bdi>libraries.txt</bdi> إذا كان متاحًا. لا تضف ملفي كود بنفس المشروع.</li>
+<li>اضغط التشغيل. راقب السيريال بسرعة <bdi>115200</bdi>. عبارة <bdi>EDGE</bdi> تعني أن الجهاز يعمل محليًا، وظهور <bdi>MQTT</bdi> يعني أن كود الجهاز يعتبر الاتصال قائمًا. تأكد بوصول القيم للوحة.</li>
+<li>في شاشة المراقبة اختر <bdi>MQTT · Live dashboard</bdi> ثم <bdi>Connect</bdi>. اسم القناة الافتراضي <code>ss-7f36b084dc89</code>. إذا غيّرته، عدّل الجزء بعد الشرطة المائلة في تعريف <bdi>TOPIC</bdi> بالكود وأعد التشغيل.</li>
+<li>اضغط على كل حساس مسافة وغيّرها. في Wokwi أنت بتغيّر المسافة من الحساس لسطح المي، فكل ما قلّت المسافة زاد المنسوب. لفّ المؤشرين حتى تظهر القيم المطلوبة على الشاشة.</li></ol>
+<table><tr><th>الحالة</th><th>مسافة A</th><th>مسافة B</th><th>التدفق</th><th>المطر</th><th>المتوقّع</th></tr>
+<tr><td>عادي</td><td>68 سم</td><td>72 سم</td><td>45%</td><td>0%</td><td>NORMAL</td></tr>
+<tr><td>مطر</td><td>30 سم</td><td>45 سم</td><td>90%</td><td>86%</td><td>RAIN</td></tr>
+<tr><td>انسداد</td><td>33 سم</td><td>85 سم</td><td>20%</td><td>0%</td><td>BLOCKAGE بعد 3 قراءات</td></tr>
+<tr><td>منسوب حرج</td><td>13 سم</td><td>45 سم</td><td>80%</td><td>86%</td><td>يفتح حتى مع Close</td></tr>
+<tr><td>خلل</td><td>150 سم</td><td>72 سم</td><td>45%</td><td>0%</td><td>FAULT</td></tr></table>
+<p>اختبر الانقطاع بإرسال حرف <bdi>x</bdi> صغير من السيريال وانتظر 8 ثوانٍ. غيّر القراءات وشاهد حركة السيرفو والضوء محليًا. أرسل <bdi>c</bdi> للعودة وانتظر الاتصال. بعد اختبار المنسوب الحرج رجّع A إلى 65% أو أقل لتحرير الحماية.</p>
+<p>الدائرة افتراضية فقط. في Wokwi تبقى قيم الحساسات حسب اختيارك. أما المحاكاة المحلية ونمط الجهاز الافتراضي فبحسبوا أثر فتح البوابة على المياه. كود Wokwi مجهّز للتجربة، وبحاجة لتشغيل متصل للتحقق من البناء والاتصال الفعلي.</p></section>
+<section id="talk"><h2>٤. خطة عرض مدته عشر دقائق</h2>
+<table><tr><th>الدقيقة</th><th>شو تحكي وشو تعرض</th></tr>
+<tr><td>٠–١</td><td>«لو ارتفع المنسوب عند الجامعة، كيف نعرف إذا في انسداد بمكان محدد أو إذا الشبكة كلها استقبلت مطر؟ قررنا نقيس على جهتين من نفس الخط.»</td></tr>
+<tr><td>١–٣</td><td>افتح <a target="_blank" href="Evidence/Architecture.svg">مخطط النظام</a> و<a target="_blank" href="Evidence/Circuit.svg">الدائرة</a>. اشرح المسافة والرطوبة ومؤشري المطر والتدفق، ودور ESP32 والسيرفو والضوء. فرّق بين الحساسات والقراءات الممثلة بمؤشرات.</td></tr>
+<tr><td>٣–٥</td><td>اعرض المطر ثم الانسداد. اشرح الشروط الثلاثة وعدّاد التأكيد. خلّي زميلك يتوقع شو رح يصير قبل التجربة المركّبة.</td></tr>
+<tr><td>٥–٧</td><td>اعرض القراءة الحية من Wokwi والتحكم العكسي. افصل الشبكة بحرف x وأعدها بحرف c. إذا تعذّر الاتصال استخدم الفيديو لشرح المحاكاة ووضّح أن الاتصال الحي لم يُعرض.</td></tr>
+<tr><td>٧–٩</td><td>افتح صفحة 6 من التقرير. قارِن الذروة 98% مقابل 67% مع الانسداد الجاف. اشرح ليش تأخّر الفيضان ثانية واحدة فقط بحالة المطر مع الانسداد.</td></tr>
+<tr><td>٩–١٠</td><td>اختم بحدود النموذج. البيانات مصطنعة والمعايرة للشرح. اقترح تجربة قراءات حقيقية وتوسيع الشبكة لأكثر من مقطع. كل عضو يشرح مساهمته الفعلية.</td></tr></table>
+<h3>أسئلة متوقّعة</h3>
+<p><b>ليش ما اعتمدتوا على المنسوب لحاله؟</b> في تجربة المطر وصل المنسوب 60% بعد 6 ثوانٍ رغم أن الخط مفتوح. فرق المنسوب مع ضعف التدفق ساعدنا نميّز السبب.</p>
+<p><b>هل المشروع بتنبأ بالفيضان بالذكاء الاصطناعي؟</b> هو إنذار مبكر بقواعد واضحة. ما درّبنا نموذج تعلّم آلي. حسبنا الوقت بين الإنذار وأول وصول إلى 95% بالتجربة المرجعية بدون أثر البوابة.</p>
+<p><b>ليش 3 قراءات؟</b> لتقليل أثر قراءة عابرة، مقابل تأخير التأكيد عينتين بعد أول تطابق. الحدود مفترضة للتجربة وبدها معايرة ميدانية.</p>
+<p><b>ليش في 85 و65؟</b> الأولى لتفعيل الفتح الإجباري، والثانية لتحريره بعد هبوط ملحوظ. الفرق اسمه <bdi>hysteresis</bdi> وبيخفف التبديل السريع قرب العتبة.</p>
+<p><b>شو علاقة الشابترات؟</b> الرابع بشرح Wi-Fi ودور المصادر والمستقبلات وجودة الخدمة. الخامس بربط الحساسات بالمتحكم والشبكة والقرار. اخترنا MQTT عشان الجهاز ينشر الحالة واللوحة تبعث الأوامر بقناة ثانية.</p>
+<p><b>شو بصير لو ضاعت رسالة؟</b> مستوى الخدمة صفر ما بضمن التسليم. بتوصل حالة جديدة كل ثانية تقريبًا. بنستنى الحالة من الجهاز لنعرف إذا تغيّر الوضع، وبنعطّل التحكم إذا صارت البيانات قديمة.</p></section>
+<section><h2>٥. قبل التسليم</h2>
+<ul><li>افتح <a target="_blank" href="Report.html">نسخة التقرير القابلة للتعديل</a>. اضغط على خانة الفريق بأسفل الصفحة الأولى واكتب الأسماء والأرقام. حدّث حالة تجربة الإنترنت بصفحة 5 و7 بعد التحقق فقط. اطبع إلى PDF بحجم A4 مع تفعيل الخلفيات وإلغاء رؤوس وتذييلات المتصفح. احفظ قبل إغلاق النافذة.</li>
+<li>املأ <a target="_blank" href="Team.html">سجل المساهمات والمتابعة</a> واطبعه. صفحة 1 من التقرير تصلح كمقترح مع توزيع العمل. راجعوا متطلب موافقة الدكتور على الفكرة لأنها خارج الأمثلة الستة. حافظوا على إفصاح استخدام أدوات الذكاء الاصطناعي.</li>
+<li>أرفقوا التقرير والدائرة والكود ولقطات الشاشة وملفات الاختبار والفيديو. أضيفوا دليل الاتصال الحقيقي من تجربتكم. الصورة رقم 08 تخص اختبارًا محليًا للرسائل.</li>
+<li>توزيع العلامات حسب التكليف الرسمي هو 5 للمقترح، 5 للمتابعة، 12 للتنفيذ، 4 للتوثيق، 4 للمناقشة. العلامات على المتابعة والمساهمة مرتبطة بشغلكم الفعلي.</li></ul>
+<small>لإعادة الفحوصات بوجود Node.js افتح الطرفية داخل المجلد وشغّل <code>node tests/test.js</code>. ملف <code>tests/transport.js</code> يتطلب Playwright وChrome، ويستخدم وسيط اختبار محليًا. لتحديث اللوحة بعد تعديل ملفات <bdi>src</bdi> شغّل <code>node src/build.js</code>.</small></section>
+<footer>SewerSentinel &nbsp; · &nbsp; IoT 902453</footer></main>
+<script>async function copyFile(b){const t=b.nextElementSibling;t.select();try{await navigator.clipboard.writeText(t.value);b.textContent="تم النسخ"}catch{b.textContent=document.execCommand("copy")?"تم النسخ":"اضغط Ctrl+C"}}</script></html>
