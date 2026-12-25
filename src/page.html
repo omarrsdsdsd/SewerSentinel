@@ -1,0 +1,51 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SewerSentinel • Drainage lab</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eef3f5;color:#143247;font:15px "Segoe UI",Arial,sans-serif}header{background:#092d42;color:white}nav,main{max-width:1300px;margin:auto;padding:0 26px}nav,.flex,.line,.commands{display:flex;align-items:center;gap:10px}nav{min-height:70px}strong{font-size:22px;letter-spacing:-.7px}nav span{color:#93ccd5;margin-right:auto}button,select,input{font:inherit;color:inherit}button,select{cursor:pointer;font-weight:600;border:1px solid #bfd0d8;border-radius:8px;background:white;padding:9px 13px;font-size:14px}button:hover{border-color:#147f85;background:#effafa}button.selected,button.primary{background:#096e72;border-color:#096e72;color:white}button:disabled{cursor:default;opacity:.52}nav select{color:#123349}main{padding-top:20px;padding-bottom:28px}.line{justify-content:space-between;flex-wrap:wrap}.line+.grid{margin-top:16px}.pill{font-size:13px;font-weight:700;background:#d1eee8;color:#075f59;padding:7px 12px;border-radius:20px}.grid{display:grid;grid-template-columns:minmax(0,2.1fr) minmax(310px,1fr);gap:16px}.card{background:white;padding:18px 20px;border-radius:14px;border:1px solid #d8e3e7;min-width:0}.col{display:flex;flex-direction:column;gap:14px}h2,h3,p{margin:0}h2{font-size:20px}h3{font-size:16px}small,.muted{font-size:13px;color:#526d7c;line-height:1.45}.metrics{display:grid;grid-template-columns:repeat(5,1fr);margin:16px 0 10px}.metrics div{border-left:1px solid #d7e2e7;padding-left:15px}.metrics div:first-child{padding:0;border:none}.metrics b{font-size:27px;display:block;font-variant-numeric:tabular-nums}.metrics span{font-size:12px;color:#517082;font-weight:600}.fig{background:#edf6f9;border-radius:9px;display:block;width:100%}svg text{font:600 14px "Segoe UI",Arial;fill:#204157}#explain{min-height:42px;margin-top:10px;line-height:1.42}.scenario{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:14px 0}.commands{margin:12px 0 8px;gap:6px}.commands button{flex:1}.warning{color:#9e381e!important;background:#ffe4d9!important}.status{font-size:13px;font-weight:700;letter-spacing:1px}.divider{border-top:1px solid #dde6eb;margin:16px 0}.legend{font-size:13px;font-weight:600}.events{font-size:13px;line-height:1.9;margin-top:9px;overflow:auto;max-height:158px}.events div{border-top:1px solid #e6edf0}.events time{display:inline-block;width:65px;color:#577183;font-variant-numeric:tabular-nums}.inputrow{display:grid;grid-template-columns:100px 1fr 33px;align-items:center;gap:5px;margin:7px 0;font-size:14px}input{min-width:0;accent-color:#08757a}#net{margin-bottom:16px}#channel{border:1px solid #bcd1d8;border-radius:6px;padding:9px;width:220px}#net p{margin-top:8px}#plot{display:block;width:100%;margin-top:10px}.flex{flex-wrap:wrap}[hidden]{display:none!important}.foot{margin-top:12px}#response{font-size:13px;line-height:1.4;color:#446272}#sceneTitle{font-size:14px;color:#4d6e7b}#led{width:12px;height:12px;border-radius:50%;background:#b7ccd2;display:inline-block}.notice{background:#fff1d5;color:#854900}.off{opacity:.44}
+@media(max-width:920px){.grid{grid-template-columns:1fr}nav{flex-wrap:wrap;padding:12px 16px}main{padding:14px}nav span{display:none}nav strong{margin-right:auto}}@media(max-width:560px){.card{padding:13px}.metrics{grid-template-columns:repeat(3,1fr);row-gap:10px}.metrics b{font-size:21px}.metrics div{padding-left:7px}.metrics div:nth-child(4){border:0;padding:0}.line{gap:7px}nav select{width:100%}#channel{width:100%}h2{font-size:18px}.legend{font-size:11px}.fig{min-height:155px}}
+</style>
+<header><nav><svg width="35" height="38" viewBox="0 0 40 40"><path fill="#5ce0ce" d="M20 1Q3 20 5 26A15 15 0 0 0 35 26Q37 20 20 1"/><path fill="none" stroke="#092d42" stroke-width="3" d="M8 25Q14 20 20 25T32 25M11 31Q15 27 20 31T29 31"/></svg><strong>SewerSentinel</strong><span> / &nbsp; Drainage lab</span>
+<select id="role" aria-label="Connection mode"><option value="local">Local simulation</option><option value="node">MQTT · Virtual device</option><option value="remote">MQTT · Live dashboard</option></select></nav></header>
+<main>
+<section id="net" class="card" hidden><div class="flex"><b>Lab channel</b><input id="channel" aria-label="Lab channel" value="ss-7f36b084dc89" maxlength="40"><button id="connect" class="primary">Connect</button><span id="link"></span></div><p class="muted">Public Mosquitto test broker • No private data or real equipment. Match the channel on both ends. Use only one publisher.</p></section>
+<div class="line"><div class="flex"><h2>Campus drain A–B</h2><span id="sceneTitle"></span></div><div class="flex"><span id="clock" class="muted"></span><span id="network" class="pill"></span><button id="csv">Export CSV ↓</button></div></div>
+<div class="grid"><div class="col">
+<section class="card"><div class="line"><h3>Drain cross-section</h3><span id="status" class="pill status"></span></div>
+<div id="readings"><div class="metrics" id="metrics"></div>
+<svg class="fig" viewBox="0 0 760 235" role="img" aria-label="Upstream and downstream water levels with a connecting drain and bypass indicator">
+<defs>
+<pattern id="soil" width="26" height="20" patternUnits="userSpaceOnUse"><path d="M2 6h6m9 10h4" stroke="#cadce1" stroke-width="2"/></pattern>
+<linearGradient id="aqua" x2="0" y2="1"><stop stop-color="#48c4db"/><stop offset="1" stop-color="#1989ba"/></linearGradient>
+</defs>
+<path fill="#dce9ed" d="M0 52H760V235H0z"/><path fill="url(#soil)" d="M0 52H760V235H0z"/>
+<path stroke="#50697a" stroke-width="10" d="M0 52H760"/><path stroke="white" stroke-width="2" stroke-dasharray="32 25" d="M0 52H760"/>
+<path stroke="#718e9b" stroke-width="8" fill="#fbfeff" d="M74 54H236V165H524V54H686V212H524V199H236V212H74Z"/>
+<path d="M65 50h180m270 0h180" stroke="#29495e" stroke-width="13"/><path d="M69 50h170m280 0h170" stroke="#91adba" stroke-width="3" stroke-dasharray="6 5"/>
+<rect id="pipe" x="232" y="178" width="296" height="17" fill="#38b6d5"/>
+<rect id="wa" x="78" width="154" fill="url(#aqua)"/><rect id="wb" x="528" width="154" fill="url(#aqua)"/>
+<path stroke="#bd4f34" stroke-dasharray="6 4" stroke-width="2" d="M78 81H232"/><text x="17" y="86" style="font-size:12px;fill:#a33f28">85%</text>
+<g fill="#14394e"><rect x="136" y="54" width="38" height="11" rx="3"/><rect x="586" y="54" width="38" height="11" rx="3"/></g>
+<g text-anchor="middle"><text x="155" y="29">A · Upstream</text><text x="605" y="29">B · Downstream</text>
+<text x="380" y="102" id="delta" style="font-size:21px;font-weight:bold"></text><text x="380" y="124" id="vote"></text>
+<text x="380" y="155" id="flow"></text>
+<text id="aVal" x="155" y="142" style="font-size:24px;paint-order:stroke;stroke:white;stroke-width:4"></text><text id="bVal" x="605" y="142" style="font-size:24px;paint-order:stroke;stroke:white;stroke-width:4"></text>
+</g><g stroke="#075692" stroke-width="3" fill="none" id="arrows"><path d="M282 178l11 8-11 8m86-16 11 8-11 8m86-16 11 8-11 8"/></g>
+<g id="obstruction" fill="#c16b39"><circle cx="372" cy="188" r="9"/><circle cx="386" cy="181" r="11"/><circle cx="396" cy="191" r="6"/></g>
+</svg></div><p id="explain"></p></section>
+<section class="card"><div class="line"><h3>Recent readings</h3><div class="flex legend"><span style="color:#086ba2">● A level</span><span style="color:#008474">● B level</span><span style="color:#a4531c">● Flow</span></div></div>
+<svg id="plot" viewBox="0 0 760 155" aria-label="Sensor history in percent"></svg><div class="line muted"><span>Last 60 samples · %</span><span>Dashed line = high level at A</span></div></section>
+</div><div class="col">
+<section id="controls" class="card"><div class="line"><h3>Test conditions</h3><button id="reset">Reset</button></div>
+<div id="scenarios" class="scenario"></div>
+<div id="sliders" hidden></div>
+<div class="line"><button id="drop">Simulate link loss</button><button id="pause">Pause</button></div>
+</section>
+<section class="card"><div class="line"><h3>Bypass gate</h3><span id="gate" class="pill"></span></div><div class="commands"><button data-mode="AUTO">Auto</button><button data-mode="OPEN">Open</button><button data-mode="CLOSE">Close</button></div>
+<div id="response"></div><div class="divider"></div><div class="line"><span class="flex"><i id="led"></i>Alarm LED</span><b id="ledtext"></b></div><p class="muted" style="margin-top:9px">Manual control lasts 15 s. High water overrides Close until A falls to 65% or below.</p></section>
+<section class="card"><div class="line"><h3>Event log</h3><small>Newest first</small></div><div id="events" class="events"></div></section>
+</div></div><div class="line foot muted"><span>IoT 902453 · Teaching model only · Flow and rain are normalized indices.</span><span id="source"></span></div>
+</main><script>
+/*CONTROLLER*/
+/*MQTT*/
+/*APP*/
+</script></html>
